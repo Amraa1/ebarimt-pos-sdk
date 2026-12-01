@@ -52,11 +52,13 @@ Fields with a fixed set of values accept the enum member or its string value.
 | Enum | Values |
 | --- | --- |
 | `ReceiptType` | `B2C_RECEIPT`, `B2B_RECEIPT`, `B2C_INVOICE`, `B2B_INVOICE` |
-| `TaxType` | `VAT_ABLE`, `VAT_FREE`, `VAT_ZERO`, `NO_VAT` |
+| `TaxType` | `VAT_ABLE`, `VAT_FREE`, `VAT_ZERO`, `NOT_VAT`, `NO_VAT` |
 | `BarCodeType` | `UNDEFINED`, `GS1`, `ISBN` |
 | `PaymentCode` | `CASH`, `PAYMENT_CARD` |
 | `PaymentStatus` | `PAID`, `PAY`, `REVERSED`, `ERROR` |
 | `ReceiptCreateStatus` | `SUCCESS`, `ERROR`, `PAYMENT` |
+
+The API spells the fourth `TaxType` two ways. Use `TaxType.NOT_VAT` when creating a receipt: the POS refuses `NO_VAT` there. `TaxType.NO_VAT` is what the product tax code lookup returns in `tax_type_name`.
 
 ## Amounts
 

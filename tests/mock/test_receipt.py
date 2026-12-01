@@ -13,6 +13,7 @@ from ebarimt_pos_sdk import (
     PosApiValidationError,
     RestClientSettings,
     SubReceipt,
+    TaxType,
 )
 
 from ..data.receipt import SUCCESS_RESPONSE
@@ -275,3 +276,35 @@ def test_sub_receipt_validate_items_not_empty_rejects_empty_list() -> None:
             merchant_tin="12345678901",
             items=[],
         )
+
+
+def _sub_receipt(tax_type: object) -> SubReceipt:
+    return SubReceipt(
+        total_amount=1000,
+        tax_type=tax_type,  # type: ignore[arg-type]
+        merchant_tin="12345678901",
+        items=[Item(name="Bread", measure_unit="pcs", qty=1, unit_price=1000, total_amount=1000)],
+    )
+
+
+# The four values the POS lists in its 400 for a bad receipts.taxType (#120).
+POS_RECEIPT_TAX_TYPES = ["VAT_ABLE", "VAT_FREE", "VAT_ZERO", "NOT_VAT"]
+
+
+@pytest.mark.parametrize("wire", POS_RECEIPT_TAX_TYPES)
+def test_sub_receipt_tax_type_wire_values(wire: str) -> None:
+    for tax_type in (TaxType[wire], wire):
+        dumped = _sub_receipt(tax_type).model_dump(mode="json", by_alias=True)
+        assert dumped["taxType"] == wire
+
+
+def test_tax_type_members_serialise_to_pos_values() -> None:
+    # NO_VAT is the getProductTaxCode spelling; every other member is a receipt value.
+    receipt_members = [m for m in TaxType if m is not TaxType.NO_VAT]
+    assert [m.value for m in receipt_members] == POS_RECEIPT_TAX_TYPES
+    assert TaxType.NO_VAT.value == "NO_VAT"
+
+
+def test_sub_receipt_rejects_unknown_tax_type() -> None:
+    with pytest.raises(ValueError):
+        _sub_receipt("VAT_NONE")

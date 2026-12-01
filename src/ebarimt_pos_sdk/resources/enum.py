@@ -11,12 +11,19 @@ class ReceiptType(str, Enum):
 
 
 class TaxType(str, Enum):
-    """VAT applicability of the receipt items."""
+    """VAT applicability of the receipt items.
+
+    The API spells the fourth value two ways. ``POST /rest/receipt`` accepts
+    ``NOT_VAT`` and refuses ``NO_VAT``; ``getProductTaxCode`` returns ``NO_VAT``
+    in ``taxTypeName``. Use :attr:`NOT_VAT` when creating a receipt.
+    """
 
     VAT_ABLE = "VAT_ABLE"
     VAT_FREE = "VAT_FREE"
     VAT_ZERO = "VAT_ZERO"
+    NOT_VAT = "NOT_VAT"
     NO_VAT = "NO_VAT"
+    """As returned by ``getProductTaxCode``. Receipts take :attr:`NOT_VAT`."""
 
 
 class BarCodeType(str, Enum):

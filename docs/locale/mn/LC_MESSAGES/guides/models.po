@@ -118,7 +118,7 @@ msgstr ""
 msgid "`TaxType`"
 msgstr ""
 
-msgid "`VAT_ABLE`, `VAT_FREE`, `VAT_ZERO`, `NO_VAT`"
+msgid "`VAT_ABLE`, `VAT_FREE`, `VAT_ZERO`, `NOT_VAT`, `NO_VAT`"
 msgstr ""
 
 msgid "`BarCodeType`"
@@ -144,6 +144,15 @@ msgstr ""
 
 msgid "`SUCCESS`, `ERROR`, `PAYMENT`"
 msgstr ""
+
+msgid ""
+"The API spells the fourth `TaxType` two ways. Use `TaxType.NOT_VAT` when creating a receipt: the "
+"POS refuses `NO_VAT` there. `TaxType.NO_VAT` is what the product tax code lookup returns in "
+"`tax_type_name`."
+msgstr ""
+"API нь `TaxType`-ийн дөрөв дэх утгыг хоёр янзаар бичдэг. Баримт үүсгэхдээ `TaxType.NOT_VAT` "
+"ашиглана: POS тэнд `NO_VAT`-ыг хүлээн авдаггүй. `TaxType.NO_VAT` нь бараа, үйлчилгээний татварын "
+"кодын лавлагаанаас `tax_type_name` талбарт ирдэг утга юм."
 
 msgid "Amounts"
 msgstr "Мөнгөн дүн"

@@ -6,6 +6,14 @@ All notable changes to this project will be documented here.
 
 ## [Unreleased]
 
+### Fixed
+
+- A receipt for a seller that is not a VAT payer can be created again. `TaxType.NOT_VAT` is added
+  and `SubReceipt.tax_type` accepts `"NOT_VAT"`, the value the POS lists for `receipts.taxType`;
+  it refuses `"NO_VAT"` with HTTP 400. `TaxType.NO_VAT` is kept, unchanged, because
+  `getProductTaxCode` returns that spelling. **If you create receipts with `TaxType.NO_VAT`,
+  switch to `TaxType.NOT_VAT`** (#120)
+
 ## [0.7.0] — 2026-11-25
 
 Feature release, no breaking changes to the SDK's API. Operators can register merchants under

@@ -13,7 +13,7 @@ A business, identified by its TIN, whose sales are receipted through an operator
 _Avoid_: seller, CPO, customer
 
 **TIN**:
-The 11-digit taxpayer identification number eBarimt uses to identify a merchant; resolved from a register number.
+The taxpayer identification number eBarimt uses to identify a merchant: 11 digits, or 14 for a taxpayer registered by branch; resolved from a register number.
 _Avoid_: tax ID, register number (a different, shorter identifier)
 
 ## POS

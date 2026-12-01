@@ -191,6 +191,13 @@ msgstr "заавал байх талбарууд байгаа, төрөл нь �
 msgid "that enum fields hold one of the known values;"
 msgstr "enum талбарууд мэдэгдэж буй утгуудын аль нэг эсэх;"
 
+msgid ""
+"that a TIN in a request has 11 or 14 digits (`merchant_tin` and `customer_tin` on a receipt, "
+"`merchant_tins` on a merchant registration);"
+msgstr ""
+"хүсэлт дэх ТТД 11 эсвэл 14 оронтой эсэх (баримтын `merchant_tin`, `customer_tin`, мерчант "
+"бүртгэлийн `merchant_tins`);"
+
 msgid "simple numeric limits, such as `qty` and `unit_price` being greater than zero;"
 msgstr "тооны энгийн хязгаар, жишээ нь `qty` болон `unit_price` тэгээс их эсэх;"
 

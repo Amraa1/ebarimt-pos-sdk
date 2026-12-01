@@ -6,6 +6,16 @@ All notable changes to this project will be documented here.
 
 ## [Unreleased]
 
+### Changed
+
+- `receipt.create()` / `acreate()` check the format of TINs before sending. `merchant_tin` and
+  `customer_tin` on `CreateReceiptRequest` and `SubReceipt` must have 11 or 14 digits, the two
+  lengths the PosAPI manual gives; `customer_tin` may also be empty or `None`. A malformed TIN
+  now raises `PosApiValidationError` (or pydantic's `ValidationError` when you build the model
+  yourself) instead of reaching the POS and being refused there. Responses are not checked (#117)
+- `CreateMerchantRegistrationRequest.merchant_tins` uses the same shared TIN type, so it now
+  also accepts a 14-digit TIN (#117)
+
 ### Deprecated
 
 - `OAuth2Token.from_authlib()` is renamed to `OAuth2Token.from_response()`: the SDK has not used

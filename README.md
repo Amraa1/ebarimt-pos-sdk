@@ -61,7 +61,7 @@ with EbarimtRestClient(settings) as client:
         {
             "branch_no": "001",
             "total_amount": 10000,
-            "merchant_tin": "1234567890",
+            "merchant_tin": "37900846788",
             "pos_no": "POS001",
             "type": "B2C_RECEIPT",
             "bill_id_suffix": "A",
@@ -69,7 +69,7 @@ with EbarimtRestClient(settings) as client:
                 {
                     "total_amount": 10000,
                     "tax_type": "VAT_ABLE",
-                    "merchant_tin": "1234567890",
+                    "merchant_tin": "37900846788",
                     "items": [
                         {
                             "name": "Product",

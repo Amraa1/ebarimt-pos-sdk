@@ -1,4 +1,5 @@
 import time
+import warnings
 from collections.abc import Mapping
 from dataclasses import dataclass, field
 from typing import Any, ClassVar
@@ -60,7 +61,7 @@ class OAuth2Token:
         return time.time() >= (refresh_expires_at - skew_seconds)
 
     @classmethod
-    def from_authlib(cls, token: Mapping[str, Any]) -> "OAuth2Token":
+    def from_response(cls, token: Mapping[str, Any]) -> "OAuth2Token":
         """Build a token from an OAuth2 token response.
 
         ``expires_at`` is taken from the response when present; otherwise it is
@@ -89,3 +90,14 @@ class OAuth2Token:
             scope=token.get("scope"),
             raw=token,
         )
+
+    @classmethod
+    def from_authlib(cls, token: Mapping[str, Any]) -> "OAuth2Token":
+        """Deprecated alias of :meth:`from_response`; removed in 0.9.0."""
+        warnings.warn(
+            "OAuth2Token.from_authlib() is deprecated and will be removed in 0.9.0; "
+            "use OAuth2Token.from_response() instead.",
+            DeprecationWarning,
+            stacklevel=2,
+        )
+        return cls.from_response(token)

@@ -6,6 +6,12 @@ All notable changes to this project will be documented here.
 
 ## [Unreleased]
 
+### Deprecated
+
+- `OAuth2Token.from_authlib()` is renamed to `OAuth2Token.from_response()`: the SDK has not used
+  `authlib` since 0.7.0. The old name still works and emits a `DeprecationWarning`; it will be
+  removed in 0.9.0 (#116)
+
 ## [0.7.1] — 2026-12-01
 
 Bug-fix release. A receipt for a seller that is not a VAT payer can be created again.

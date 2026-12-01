@@ -38,7 +38,7 @@ def test_api_client_settings_repr_hides_secrets() -> None:
 
 
 def test_oauth2_token_repr_hides_token_material() -> None:
-    tok = OAuth2Token.from_authlib(
+    tok = OAuth2Token.from_response(
         {
             "access_token": TOKEN,
             "refresh_token": "refresh-" + TOKEN,

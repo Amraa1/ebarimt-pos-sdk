@@ -308,3 +308,66 @@ def test_tax_type_members_serialise_to_pos_values() -> None:
 def test_sub_receipt_rejects_unknown_tax_type() -> None:
     with pytest.raises(ValueError):
         _sub_receipt("VAT_NONE")
+
+
+def _receipt_dict(**overrides: object) -> dict[str, object]:
+    payload = create_receipt_payload.model_dump(mode="json", by_alias=True, exclude_none=True)
+    payload.update(overrides)
+    return payload
+
+
+def _with_sub_receipt(**overrides: object) -> dict[str, object]:
+    payload = _receipt_dict()
+    payload["receipts"][0].update(overrides)  # type: ignore[index]
+    return payload
+
+
+@pytest.mark.parametrize(
+    "payload",
+    [
+        _receipt_dict(merchantTin="1234567890"),
+        _receipt_dict(merchantTin="1234567890a"),
+        _receipt_dict(merchantTin="123456789012"),
+        _receipt_dict(customerTin="123"),
+        _with_sub_receipt(merchantTin="УБ12345678"),
+        _with_sub_receipt(customerTin="123"),
+    ],
+)
+@respx.mock
+def test_receipt_create_rejects_malformed_tin_before_sending(payload: dict[str, object]) -> None:
+    route = respx.post(f"{BASE_REST_URL}/rest/receipt")
+
+    with EbarimtRestClient(RestClientSettings(base_url=BASE_REST_URL)) as client:
+        with pytest.raises(PosApiValidationError) as excinfo:
+            client.receipt.create(payload)
+
+    assert excinfo.value.stage == "request"
+    assert not route.called
+
+
+@pytest.mark.parametrize(
+    "payload",
+    [
+        _receipt_dict(merchantTin="12345678901234"),
+        _receipt_dict(customerTin="37900846788"),
+        _receipt_dict(customerTin=""),
+        _receipt_dict(customerTin=None),
+        _with_sub_receipt(merchantTin="12345678901234", customerTin=""),
+    ],
+)
+def test_receipt_request_accepts_well_formed_tins(payload: dict[str, object]) -> None:
+    CreateReceiptRequest.model_validate(payload)
+
+
+@respx.mock
+def test_receipt_response_tins_are_not_format_checked() -> None:
+    body = {**SUCCESS_RESPONSE, "merchantTin": "odd", "customerTin": "also-odd"}
+    body["receipts"] = [{**body["receipts"][0], "merchantTin": "odd"}]
+    respx.post(f"{BASE_REST_URL}/rest/receipt").mock(return_value=httpx.Response(200, json=body))
+
+    with EbarimtRestClient(RestClientSettings(base_url=BASE_REST_URL)) as client:
+        response = client.receipt.create(create_receipt_payload)
+
+    assert response.merchant_tin == "odd"
+    assert response.customer_tin == "also-odd"
+    assert response.receipts[0].merchant_tin == "odd"

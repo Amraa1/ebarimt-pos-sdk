@@ -15,6 +15,7 @@ from ...enum import (
     ReceiptType,
     TaxType,
 )
+from ...types import Tin
 
 # Json building block types
 Number = Decimal | int | float
@@ -35,6 +36,10 @@ _PaymentCode: TypeAlias = PaymentCode | Literal["CASH", "PAYMENT_CARD"]
 _PaymentStatus: TypeAlias = PaymentStatus | Literal["PAID", "PAY", "REVERSED", "ERROR"]
 
 _ReceiptCreateStatus = ReceiptCreateStatus | Literal["SUCCESS", "ERROR", "PAYMENT"]
+
+# The spec's own request examples send "customerTin": "" when there is no business customer, so
+# an empty string is let through beside a well-formed TIN.
+_CustomerTin: TypeAlias = Tin | Literal[""]
 
 
 class ReceiptItemData(BaseEbarimtModel):
@@ -78,7 +83,7 @@ class SubReceipt(BaseEbarimtModel):
 
     total_amount: Number
     tax_type: _TaxType
-    merchant_tin: str
+    merchant_tin: Tin
     items: list[Item]
 
     @field_validator("items")
@@ -90,7 +95,7 @@ class SubReceipt(BaseEbarimtModel):
 
     total_vat: Number | None = None
     total_city_tax: Number | None = None
-    customer_tin: str | None = None
+    customer_tin: _CustomerTin | None = None
 
     bank_account_no: str | None = None
     iban: str | None = None
@@ -100,6 +105,11 @@ class SubReceipt(BaseEbarimtModel):
 
 class SubReceiptResponse(SubReceipt):
     id: str
+
+    # Responses are not checked against the TIN format: an unexpected value from the server
+    # must not turn a call that succeeded into a validation error.
+    merchant_tin: str
+    customer_tin: str | None = None
 
 
 class PaymentCardData(BaseEbarimtModel):
@@ -152,6 +162,10 @@ class CreateReceiptRequest(_CreateReceiptBase):
 
     bill_id_suffix: str
     receipts: list[SubReceipt]
+
+    # Only the request checks the TIN format; the response keeps the base's plain ``str``.
+    merchant_tin: Tin
+    customer_tin: _CustomerTin | None = None
 
 
 class CreateReceiptResponse(_CreateReceiptBase):

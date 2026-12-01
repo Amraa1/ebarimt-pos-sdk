@@ -3,10 +3,7 @@ from typing import Annotated
 from pydantic import Field, StringConstraints
 
 from ...base_model import BaseEbarimtModel
-
-# 11-digit taxpayer identification number (structure only; whether eBarimt
-# knows the TIN is the server's call).
-Tin = Annotated[str, StringConstraints(pattern=r"^\d{11}$")]
+from ...types import Tin
 
 
 class CreateMerchantRegistrationRequest(BaseEbarimtModel):

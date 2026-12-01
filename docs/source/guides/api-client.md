@@ -128,7 +128,7 @@ print(response.msg)
 
 The call only submits a request. eBarimt approves it later, and there is no endpoint that reports the status of a request. To find out when a merchant is approved, poll the local POS with `EbarimtRestClient.info.read()` until the merchant's TIN appears in its merchant list.
 
-`pos_no` must not be empty and every TIN must have 11 digits. If eBarimt refuses the request, the call raises `PosApiBusinessError` with eBarimt's `msg` as the message and its `status` and `code` attached. The SDK does not interpret the refusal: whether "already registered" is acceptable is for your code to decide.
+`pos_no` must not be empty and every TIN must have 11 or 14 digits. If eBarimt refuses the request, the call raises `PosApiBusinessError` with eBarimt's `msg` as the message and its `status` and `code` attached. The SDK does not interpret the refusal: whether "already registered" is acceptable is for your code to decide.
 
 The request is a `POST`, so it is never resent after it may have reached the server. See [](errors.md) for how to handle a failed call.
 

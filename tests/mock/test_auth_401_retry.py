@@ -175,7 +175,7 @@ def test_sync_401_reuses_token_already_renewed_by_another_caller(
     flow = auth.auth_flow(req())
     next(flow)
     # Simulate a concurrent caller having already replaced the token.
-    auth._token = OAuth2Token.from_authlib(tok("FRESH"))
+    auth._token = OAuth2Token.from_response(tok("FRESH"))
     r2 = flow.send(httpx.Response(401))
     assert r2.headers["Authorization"] == "Bearer FRESH"
     assert fetches == 1

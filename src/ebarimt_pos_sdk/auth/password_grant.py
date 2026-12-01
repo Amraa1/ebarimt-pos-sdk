@@ -178,7 +178,7 @@ class PasswordGrantAuth(httpx.Auth):
                 password=self._settings.password,
                 scope=self._settings.scope,
             )
-            return OAuth2Token.from_authlib(token_dict)
+            return OAuth2Token.from_response(token_dict)
         except _TOKEN_TRANSPORT_EXCEPTIONS as exc:
             raise PosApiTransportError(f"Token fetch failed: {exc}", cause=exc) from exc
 
@@ -188,7 +188,7 @@ class PasswordGrantAuth(httpx.Auth):
                 url=self._settings.normalized_refresh_url,
                 refresh_token=current_token.refresh_token,
             )
-            return OAuth2Token.from_authlib(token_dict)
+            return OAuth2Token.from_response(token_dict)
         except _TOKEN_TRANSPORT_EXCEPTIONS as exc:
             raise PosApiTransportError(f"Token refresh failed: {exc}", cause=exc) from exc
 
@@ -215,7 +215,7 @@ class PasswordGrantAuth(httpx.Auth):
                 password=self._settings.password,
                 scope=self._settings.scope,
             )
-            return OAuth2Token.from_authlib(token_dict)
+            return OAuth2Token.from_response(token_dict)
         except _TOKEN_TRANSPORT_EXCEPTIONS as exc:
             raise PosApiTransportError(f"Token fetch failed: {exc}", cause=exc) from exc
 
@@ -225,7 +225,7 @@ class PasswordGrantAuth(httpx.Auth):
                 url=self._settings.normalized_refresh_url,
                 refresh_token=current_token.refresh_token,
             )
-            return OAuth2Token.from_authlib(token_dict)
+            return OAuth2Token.from_response(token_dict)
         except _TOKEN_TRANSPORT_EXCEPTIONS as exc:
             raise PosApiTransportError(f"Token refresh failed: {exc}", cause=exc) from exc
 

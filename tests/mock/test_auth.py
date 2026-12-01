@@ -29,7 +29,7 @@ settings = ApiClientSettings(
 def make_token(*, access: str, expires_at: int) -> dict[str, Any]:
     """
     Return an Authlib-like token dict.
-    PasswordGrantAuth -> OAuth2Token.from_authlib() consumes this.
+    PasswordGrantAuth -> OAuth2Token.from_response() consumes this.
     """
     return {
         "access_token": access,
@@ -447,3 +447,14 @@ async def test_async_falls_back_to_fetch_when_refresh_fails(
     r3 = await auth.async_auth_flow(httpx.Request("GET", "https://example.com/data")).__anext__()
     assert r3.headers["Authorization"] == "Bearer NEW"
     assert fetch_idx == 2
+
+
+def test_from_authlib_is_a_deprecated_alias_of_from_response() -> None:
+    from ebarimt_pos_sdk.auth import OAuth2Token
+
+    response = {"access_token": "T", "expires_in": 60, "expires_at": 1_900_000_000}
+
+    with pytest.warns(DeprecationWarning, match="from_response"):
+        legacy = OAuth2Token.from_authlib(response)
+
+    assert legacy == OAuth2Token.from_response(response)

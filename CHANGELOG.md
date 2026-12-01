@@ -6,6 +6,38 @@ All notable changes to this project will be documented here.
 
 ## [Unreleased]
 
+## [0.8.0] — 2026-12-01
+
+Receipt requests now have their TINs checked before they are sent, and `OAuth2Token.from_authlib()`
+gets the name `from_response()`.
+
+**Upgrading:** a `merchant_tin` or `customer_tin` on a receipt request that does not have 11 or 14
+digits is now rejected by the SDK before anything is sent. The POS refused such a receipt before,
+so only where the error is raised changes: catch `PosApiValidationError`, or pydantic's
+`ValidationError` when you build the model yourself. Replace `OAuth2Token.from_authlib()` with
+`OAuth2Token.from_response()`; the old name is removed in 0.9.0.
+
+### Changed
+
+- `receipt.create()` / `acreate()` check the format of TINs before sending. `merchant_tin` and
+  `customer_tin` on `CreateReceiptRequest` and `SubReceipt` must have 11 or 14 digits, the two
+  lengths the PosAPI manual gives; `customer_tin` may also be empty or `None`. A malformed TIN
+  now raises `PosApiValidationError` (or pydantic's `ValidationError` when you build the model
+  yourself) instead of reaching the POS and being refused there. Responses are not checked (#117)
+- `CreateMerchantRegistrationRequest.merchant_tins` uses the same shared TIN type, so it now
+  also accepts a 14-digit TIN (#117)
+
+### Deprecated
+
+- `OAuth2Token.from_authlib()` is renamed to `OAuth2Token.from_response()`: the SDK has not used
+  `authlib` since 0.7.0. The old name still works and emits a `DeprecationWarning`; it will be
+  removed in 0.9.0 (#116)
+
+### Documentation
+
+- `CONTRIBUTING.md` no longer tells contributors to set `extra="forbid"`; models ignore unknown
+  fields, as the models guide says (#118)
+
 ## [0.7.1] — 2026-12-01
 
 Bug-fix release. A receipt for a seller that is not a VAT payer can be created again.

@@ -76,6 +76,7 @@ It checks:
 
 - that required fields are present and have the right type;
 - that enum fields hold one of the known values;
+- that a TIN in a request has 11 or 14 digits (`merchant_tin` and `customer_tin` on a receipt, `merchant_tins` on a merchant registration);
 - simple numeric limits, such as `qty` and `unit_price` being greater than zero;
 - that a sub-receipt has at least one item.
 

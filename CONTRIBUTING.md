@@ -29,7 +29,9 @@ This SDK is designed to:
 
 - Required vs optional fields must match the official API
 - Field names must match exactly
-- Unknown fields are rejected (`extra="forbid"`)
+- Unknown fields are ignored (`extra="ignore"`, inherited from `BaseEbarimtModel`), so a field
+  eBarimt adds to a response does not break existing code. See
+  [Unknown fields](docs/source/guides/models.md#unknown-fields)
 
 ### 2. Light validation for obvious mistakes
 
@@ -86,7 +88,7 @@ If the server can reject it — let the server reject it.
 
 ### Use
 
-- `extra="forbid"`
+- `BaseEbarimtModel` as the base class. It sets `extra="ignore"`; do not override it
 - Enums for documented fixed-value fields
 - Regex for stable identifier formats
 - `Decimal` for monetary values

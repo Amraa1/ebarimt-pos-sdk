@@ -273,6 +273,7 @@ async def test_acreate_sends_bearer_token_and_api_key() -> None:
     [
         {"pos_no": "10005299", "merchant_tins": ["1234"]},
         {"pos_no": "10005299", "merchant_tins": ["7700105907a"]},
+        {"pos_no": "10005299", "merchant_tins": ["770010590761"]},
         {"pos_no": "10005299", "merchant_tins": []},
         {"pos_no": "  ", "merchant_tins": ["77001059076"]},
     ],

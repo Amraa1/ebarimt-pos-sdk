@@ -6,6 +6,13 @@ All notable changes to this project will be documented here.
 
 ## [Unreleased]
 
+## [0.7.1] — 2026-12-01
+
+Bug-fix release. A receipt for a seller that is not a VAT payer can be created again.
+
+**Upgrading:** if you create receipts with `TaxType.NO_VAT` or `"NO_VAT"`, switch to
+`TaxType.NOT_VAT`. The SDK still sends `NO_VAT` as written, and the POS refuses it.
+
 ### Fixed
 
 - A receipt for a seller that is not a VAT payer can be created again. `TaxType.NOT_VAT` is added
